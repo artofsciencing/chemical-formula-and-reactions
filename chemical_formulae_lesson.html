@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemical Formulae & Reactions 🧪 — Thulir Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:   #1a9e6e;
+  --green2:  #0d7a52;
+  --mint:    #e1f5ee;
+  --teal:    #17a99e;
+  --orange:  #f07b28;
+  --orange2: #d96414;
+  --yellow:  #ffe066;
+  --red:     #e84040;
+  --blue:    #2979d0;
+  --purple:  #7c4dff;
+  --bg:      #f4fdf8;
+  --card:    #ffffff;
+  --text:    #1a2e22;
+  --muted:   #5a7a6a;
+  --border:  #c5e8d8;
+  --radius:  16px;
+  --shadow:  0 4px 18px rgba(26,158,110,0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  min-height: 100vh;
+}
+
+/* ── HEADER ───────────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, var(--green2) 0%, var(--teal) 100%);
+  padding: 20px 28px 16px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px;
+  letter-spacing: 0.3px;
+}
+.header .sub {
+  font-size: 13px;
+  opacity: 0.85;
+  font-weight: 600;
+}
+.xp-box {
+  background: rgba(255,255,255,0.18);
+  border-radius: 40px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+.xp-icon { font-size: 20px; }
+.xp-bar-wrap {
+  width: 110px;
+  height: 9px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.xp-bar {
+  height: 100%;
+  background: var(--yellow);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ── TABS ─────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  background: white;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.tab-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 14px 20px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn:hover { color: var(--green); }
+.tab-btn.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  background: var(--mint);
+  border-radius: 10px 10px 0 0;
+}
+.tab-icon { font-size: 17px; }
+
+/* ── CONTENT AREA ─────────────────────────────────────────── */
+.content { padding: 28px 24px 60px; max-width: 900px; margin: 0 auto; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* ── SECTION HEADER ───────────────────────────────────────── */
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 24px;
+  color: var(--green2);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+/* ── INFO CARD ────────────────────────────────────────────── */
+.info-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.info-card p { line-height: 1.75; margin-bottom: 12px; }
+.info-card p:last-child { margin-bottom: 0; }
+.highlight {
+  background: var(--mint);
+  border-left: 4px solid var(--green);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-weight: 700;
+  color: var(--green2);
+  margin: 14px 0;
+}
+
+/* ── KEYWORD ──────────────────────────────────────────────── */
+.kw {
+  background: var(--mint);
+  color: var(--green2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.kw-orange {
+  background: #fdeee0;
+  color: var(--orange2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ── VALENCY TABLE ────────────────────────────────────────── */
+.val-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 22px;
+}
+.val-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.val-table th {
+  background: var(--green2);
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.val-table th:first-child { border-radius: 10px 0 0 0; }
+.val-table th:last-child { border-radius: 0 10px 0 0; }
+.val-table td {
+  padding: 9px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+.val-table tr:nth-child(even) td { background: var(--mint); }
+.val-table tr:hover td { background: #c8f0e2; }
+.val-num {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* ── FORMULA STEPS ────────────────────────────────────────── */
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+@media (max-width: 620px) { .steps-grid { grid-template-columns: 1fr; } }
+.step-card {
+  background: var(--card);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.step-card h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green2);
+  margin-bottom: 8px;
+}
+.step-card p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+/* ── FORMULA BUILDER ──────────────────────────────────────── */
+#builder-area {
+  background: white;
+  border-radius: 18px;
+  border: 2px dashed var(--green);
+  padding: 28px;
+  margin-bottom: 22px;
+  text-align: center;
+  min-height: 280px;
+}
+.builder-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  color: var(--green2);
+  margin-bottom: 20px;
+}
+.compound-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.cpd-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 2px solid var(--green);
+  background: white;
+  color: var(--green2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cpd-btn:hover, .cpd-btn.active {
+  background: var(--green);
+  color: white;
+  transform: scale(1.04);
+}
+.builder-display {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 180px;
+}
+.crossover-svg-wrap { overflow-x: auto; margin: 10px auto; }
+.formula-result {
+  font-family: 'Fredoka One', cursive;
+  font-size: 32px;
+  color: var(--green2);
+  margin-top: 14px;
+}
+.formula-result sub { font-size: 20px; }
+.builder-explain {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* ── EQUATION DISPLAY ─────────────────────────────────────── */
+.equation-box {
+  background: var(--mint);
+  border-radius: 14px;
+  padding: 18px 24px;
+  font-size: 22px;
+  font-family: 'Fredoka One', cursive;
+  color: var(--green2);
+  text-align: center;
+  margin: 18px 0;
+  letter-spacing: 0.5px;
+}
+.reactant { color: var(--blue); }
+.product  { color: var(--orange2); }
+.arrow    { color: var(--green2); margin: 0 10px; }
+
+/* ── ATOM COUNTER ─────────────────────────────────────────── */
+.atom-count-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+.atom-side {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 16px;
+}
+.atom-side h4 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 17px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.atom-side.lhs h4 { color: var(--blue); }
+.atom-side.rhs h4 { color: var(--orange2); }
+.atom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 15px;
+  font-weight: 600;
+}
+.atom-row:last-child { border-bottom: none; }
+.atom-badge {
+  background: var(--green);
+  color: white;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.atom-badge.unbalanced { background: var(--red); }
+.atom-badge.balanced   { background: var(--green); }
+
+/* ── BALANCE STEPPER ──────────────────────────────────────── */
+.balance-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0;
+}
+.b-step {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 16px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  opacity: 0.4;
+  transition: all 0.35s;
+}
+.b-step.revealed { opacity: 1; transform: none; }
+.b-step-num {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 17px;
+}
+.b-step-text { font-size: 15px; line-height: 1.7; }
+.b-step-text strong { color: var(--orange2); }
+.reveal-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 10px auto;
+  display: block;
+}
+.reveal-btn:hover { background: var(--orange2); transform: scale(1.04); }
+
+/* ── QUIZ ─────────────────────────────────────────────────── */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.quiz-score-badge {
+  background: var(--green);
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  padding: 8px 22px;
+  border-radius: 30px;
+}
+.quiz-progress-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 8px;
+  transition: width 0.4s;
+}
+.q-card {
+  background: white;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 0;
+}
+.q-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.q-text {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.q-opt {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 13px 20px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.q-opt:hover { border-color: var(--green); background: var(--mint); transform: translateX(4px); }
+.q-opt.correct  { border-color: var(--green); background: #d7f5e8; color: var(--green2); }
+.q-opt.wrong    { border-color: var(--red);   background: #fde8e8; color: var(--red); }
+.q-opt.disabled { pointer-events: none; }
+.q-opt-letter {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  color: var(--green2);
+}
+.q-feedback {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok  { background: #d7f5e8; color: var(--green2); }
+.q-feedback.bad { background: #fde8e8; color: var(--red); }
+.quiz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+.quiz-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quiz-btn.next-btn { background: var(--green); color: white; }
+.quiz-btn.next-btn:hover { background: var(--green2); transform: scale(1.04); }
+.quiz-btn.next-btn:disabled { background: var(--border); color: var(--muted); cursor: default; transform: none; }
+.quiz-result {
+  background: white;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.quiz-result .big-score {
+  font-family: 'Fredoka One', cursive;
+  font-size: 64px;
+  color: var(--green2);
+  line-height: 1;
+}
+.quiz-result .score-label {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.quiz-result .result-msg {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.restart-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 36px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.restart-btn:hover { background: var(--green2); transform: scale(1.04); }
+
+/* ── FUN FACTS ────────────────────────────────────────────── */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.fact-card {
+  background: white;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.fact-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+}
+.fact-card.green::before  { background: var(--green); }
+.fact-card.orange::before { background: var(--orange); }
+.fact-card.blue::before   { background: var(--blue); }
+.fact-card.purple::before { background: var(--purple); }
+.fact-card.red::before    { background: var(--red); }
+.fact-emoji {
+  font-size: 38px;
+  margin-bottom: 12px;
+  display: block;
+}
+.fact-card h4 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  color: var(--green2);
+  margin-bottom: 8px;
+}
+.fact-card.orange h4 { color: var(--orange2); }
+.fact-card.blue h4   { color: var(--blue); }
+.fact-card.purple h4 { color: var(--purple); }
+.fact-card.red h4    { color: var(--red); }
+.fact-card p { font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+
+/* ── DISCOVERY BANNER ─────────────────────────────────────── */
+.discovery-banner {
+  background: linear-gradient(135deg, #0d7a52 0%, #1a9e6e 50%, #17a99e 100%);
+  border-radius: 18px;
+  padding: 24px 28px;
+  color: white;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.discovery-banner::after {
+  content: '🔬';
+  position: absolute;
+  right: 20px;
+  bottom: -10px;
+  font-size: 80px;
+  opacity: 0.15;
+}
+.discovery-banner h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.discovery-banner p { font-size: 15px; line-height: 1.7; opacity: 0.92; }
+
+/* ── COMPOUNDS TABLE ──────────────────────────────────────── */
+.compounds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  margin-bottom: 22px;
+}
+.compounds-table th {
+  background: var(--green2);
+  color: white;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.compounds-table th:first-child { border-radius: 10px 0 0 0; }
+.compounds-table th:last-child  { border-radius: 0 10px 0 0; }
+.compounds-table td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+.compounds-table tr:nth-child(even) td { background: var(--mint); }
+.formula-pill {
+  background: var(--green);
+  color: white;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+}
+.formula-pill.wrong { background: #e84040; }
+
+/* ── ANIMATION ────────────────────────────────────────────── */
+@keyframes popIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.pop-in  { animation: popIn  0.35s cubic-bezier(.34,1.56,.64,1) forwards; }
+.slide-up { animation: slideUp 0.3s ease forwards; }
+
+/* ── XP TOAST ─────────────────────────────────────────────── */
+.xp-toast {
+  position: fixed;
+  top: 70px;
+  right: 22px;
+  background: var(--yellow);
+  color: #5a3a00;
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+
+/* ── RADICALS TABLE ───────────────────────────────────────── */
+.radical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  margin-bottom: 22px;
+}
+.radical-table th {
+  background: var(--teal);
+  color: white;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.radical-table th:first-child { border-radius: 10px 0 0 0; }
+.radical-table th:last-child  { border-radius: 0 10px 0 0; }
+.radical-table td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+.radical-table tr:nth-child(even) td { background: #e0f7f7; }
+
+/* ── RULE BOX ─────────────────────────────────────────────── */
+.rule-box {
+  background: #fff9e6;
+  border: 2px solid var(--yellow);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.rule-icon { font-size: 26px; flex-shrink: 0; }
+.rule-text { font-size: 16px; font-weight: 600; color: #5a3a00; line-height: 1.65; }
+
+/* ── RUN THROUGH ──────────────────────────────────────────── */
+.run-through {
+  background: var(--mint);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 22px 0;
+  border: 1.5px solid var(--green);
+}
+.run-through h4 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  color: var(--green2);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.run-through ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.run-through li {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text);
+  padding-left: 24px;
+  position: relative;
+  line-height: 1.6;
+}
+.run-through li::before {
+  content: '✅';
+  position: absolute;
+  left: 0;
+  font-size: 14px;
+}
+
+/* ── SCROLL REVEAL ────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="header h1" style="font-family:'Fredoka One',cursive;font-size:26px;color:white;letter-spacing:.3px;">
+      🧪 Chemical Formulae &amp; Reactions
+    </div>
+    <div class="sub">Chapter 4 · Grade 7 · Thulir Academy</div>
+  </div>
+  <div class="xp-box">
+    <span class="xp-icon">⭐</span>
+    <span id="xp-count">0 XP</span>
+    <div class="xp-bar-wrap">
+      <div class="xp-bar" id="xp-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('learn',this)"><span class="tab-icon">📖</span> Learn</button>
+  <button class="tab-btn" onclick="showTab('builder',this)"><span class="tab-icon">⚗️</span> Formula Builder</button>
+  <button class="tab-btn" onclick="showTab('reactions',this)"><span class="tab-icon">🔥</span> Reactions</button>
+  <button class="tab-btn" onclick="showTab('quiz',this)"><span class="tab-icon">🎯</span> Quiz</button>
+  <button class="tab-btn" onclick="showTab('facts',this)"><span class="tab-icon">🌟</span> Fun Facts</button>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════ TAB: LEARN ════════ -->
+<div class="tab-pane active" id="tab-learn">
+
+  <div class="section-title reveal">📘 What is a Chemical Formula?</div>
+  <div class="section-divider"></div>
+
+  <div class="info-card reveal">
+    <p>A <span class="kw">chemical formula</span> is the <strong>short form</strong> used to represent a molecule of a compound. It uses <strong>symbols</strong> for all the elements present in the molecule and tells us how many atoms of each element are there.</p>
+    <div class="highlight">💡 For example: Water is written as <strong>H₂O</strong> — meaning 2 hydrogen atoms + 1 oxygen atom in every molecule!</div>
+    <p>If a symbol for an element has <strong>no subscript</strong> (small number), it means only <em>one</em> atom of that element is present. For example, NaCl (sodium chloride / common salt) has one Na atom and one Cl atom.</p>
+  </div>
+
+  <div class="section-title reveal" style="margin-top:28px;">⚡ Valency — The Combining Power!</div>
+  <div class="section-divider"></div>
+
+  <div class="info-card reveal">
+    <p><span class="kw">Valency</span> is the <strong>combining capacity</strong> of an element — it tells us how many bonds an element can form. Think of it like the number of "hands" an atom has to hold other atoms!</p>
+    <div class="highlight">🤝 The valency of an element decides what chemical formula a compound will have.</div>
+  </div>
+
+  <div class="reveal">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--green2);margin-bottom:14px;">📋 Valency of Common Elements</h3>
+    <div class="val-table-wrap">
+      <table class="val-table">
+        <thead>
+          <tr>
+            <th>Element</th><th>Symbol</th><th>Valency</th>
+            <th>Element</th><th>Symbol</th><th>Valency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Hydrogen</td><td>H</td><td><span class="val-num">1</span></td>
+              <td>Copper</td><td>Cu</td><td><span class="val-num">1, 2</span></td></tr>
+          <tr><td>Sodium</td><td>Na</td><td><span class="val-num">1</span></td>
+              <td>Iron</td><td>Fe</td><td><span class="val-num">2, 3</span></td></tr>
+          <tr><td>Potassium</td><td>K</td><td><span class="val-num">1</span></td>
+              <td>Nitrogen</td><td>N</td><td><span class="val-num">3</span></td></tr>
+          <tr><td>Chlorine</td><td>Cl</td><td><span class="val-num">1</span></td>
+              <td>Aluminium</td><td>Al</td><td><span class="val-num">3</span></td></tr>
+          <tr><td>Bromine</td><td>Br</td><td><span class="val-num">1</span></td>
+              <td>Silicon</td><td>Si</td><td><span class="val-num">4</span></td></tr>
+          <tr><td>Silver</td><td>Ag</td><td><span class="val-num">1</span></td>
+              <td>Carbon</td><td>C</td><td><span class="val-num">4</span></td></tr>
+          <tr><td>Oxygen</td><td>O</td><td><span class="val-num">2</span></td>
+              <td>Phosphorus</td><td>P</td><td><span class="val-num">3, 5</span></td></tr>
+          <tr><td>Magnesium</td><td>Mg</td><td><span class="val-num">2</span></td>
+              <td>Sulphur</td><td>S</td><td><span class="val-num">2</span></td></tr>
+          <tr><td>Calcium</td><td>Ca</td><td><span class="val-num">2</span></td>
+              <td>Zinc</td><td>Zn</td><td><span class="val-num">2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:10px;">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--teal);margin-bottom:14px;">🔗 Valency of Common Radicals</h3>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:15.5px;">A <span class="kw">radical</span> is a group of atoms that carry a net charge and act as a single unit in a compound.</p>
+    <table class="radical-table">
+      <thead><tr><th>Radical</th><th>Formula</th><th>Valency</th></tr></thead>
+      <tbody>
+        <tr><td>Hydroxyl</td><td>OH⁻</td><td><span class="val-num" style="background:var(--teal)">1</span></td></tr>
+        <tr><td>Nitrate</td><td>NO₃⁻</td><td><span class="val-num" style="background:var(--teal)">1</span></td></tr>
+        <tr><td>Nitrite</td><td>NO₂⁻</td><td><span class="val-num" style="background:var(--teal)">1</span></td></tr>
+        <tr><td>Bicarbonate</td><td>HCO₃⁻</td><td><span class="val-num" style="background:var(--teal)">1</span></td></tr>
+        <tr><td>Sulphate</td><td>SO₄²⁻</td><td><span class="val-num" style="background:var(--teal)">2</span></td></tr>
+        <tr><td>Carbonate</td><td>CO₃²⁻</td><td><span class="val-num" style="background:var(--teal)">2</span></td></tr>
+        <tr><td>Phosphate</td><td>PO₄³⁻</td><td><span class="val-num" style="background:var(--teal)">3</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reveal" style="margin-top:10px;">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--orange2);margin-bottom:14px;">✍️ How to Write a Chemical Formula</h3>
+    <p style="margin-bottom:18px;color:var(--muted);font-size:15.5px;">Use the <span class="kw-orange">crossover method</span>! Follow these 4 steps:</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Write the symbols</h4>
+        <p>Write the symbols of the constituent elements or ions side by side.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Write the valencies</h4>
+        <p>Below each element, write its valency as a small number.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Interchange the valencies</h4>
+        <p>Swap the valencies — each becomes the subscript of the other element.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>Simplify if needed</h4>
+        <p>If the subscripts share a common factor, divide both by it to simplify.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-through reveal">
+    <h4>📌 Quick Recap</h4>
+    <ul>
+      <li>Each element has its own unique chemical symbol</li>
+      <li>The number of atoms in a molecule is shown as a subscript (small number)</li>
+      <li>A <strong>chemical formula</strong> represents one molecule of a compound</li>
+      <li>The <strong>valency</strong> of an element is its combining capacity</li>
+      <li>Radicals are groups of atoms that act as a single unit</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════ TAB: BUILDER ══════════ -->
+<div class="tab-pane" id="tab-builder">
+
+  <div class="section-title reveal">⚗️ Formula Builder</div>
+  <div class="section-divider"></div>
+
+  <div class="info-card reveal">
+    <p>Let's practise writing chemical formulas using the <span class="kw-orange">crossover method</span>! Pick a compound below and watch how the formula is built step by step. 🎉</p>
+  </div>
+
+  <div id="builder-area" class="reveal">
+    <div class="builder-title">Choose a compound to build its formula!</div>
+    <div class="compound-picker">
+      <button class="cpd-btn" onclick="buildFormula('water')">💧 Water</button>
+      <button class="cpd-btn" onclick="buildFormula('mgs')">✨ Magnesium Sulphate</button>
+      <button class="cpd-btn" onclick="buildFormula('cao')">🧱 Calcium Oxide</button>
+      <button class="cpd-btn" onclick="buildFormula('naoh')">⚗️ Sodium Hydroxide</button>
+      <button class="cpd-btn" onclick="buildFormula('feo')">🔩 Iron Oxide</button>
+      <button class="cpd-btn" onclick="buildFormula('alf')">💎 Aluminium Fluoride</button>
+    </div>
+    <div class="builder-display" id="builder-display">
+      <p style="color:var(--muted);font-size:16px;padding:30px 0;">👆 Click a compound above to see its formula being built!</p>
+    </div>
+  </div>
+
+  <div class="info-card reveal" style="margin-top:22px;">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:19px;color:var(--green2);margin-bottom:16px;">✅ Common Compounds — Correct vs Wrong Formulae</h3>
+    <p style="margin-bottom:16px;font-size:15px;color:var(--muted);">Can you spot the mistakes in the wrong column?</p>
+    <table class="compounds-table">
+      <thead><tr><th>Compound</th><th>❌ Wrong Formula</th><th>✅ Correct Formula</th></tr></thead>
+      <tbody>
+        <tr><td>Calcium oxide</td><td><span class="formula-pill wrong">Ca₂O₂</span></td><td><span class="formula-pill">CaO</span></td></tr>
+        <tr><td>Sodium hydroxide</td><td><span class="formula-pill wrong">Na(OH)</span></td><td><span class="formula-pill">NaOH</span></td></tr>
+        <tr><td>Lead oxide</td><td><span class="formula-pill wrong">PbO</span></td><td><span class="formula-pill">PbO</span> (same!)</td></tr>
+        <tr><td>Zinc hydroxide</td><td><span class="formula-pill wrong">ZnOH₂</span></td><td><span class="formula-pill">Zn(OH)₂</span></td></tr>
+        <tr><td>Magnesium hydroxide</td><td><span class="formula-pill wrong">Mg(OH)</span></td><td><span class="formula-pill">Mg(OH)₂</span></td></tr>
+      </tbody>
+    </table>
+    <div class="rule-box">
+      <span class="rule-icon">📌</span>
+      <div class="rule-text">When a radical appears more than once in a formula, it is enclosed in <strong>brackets ( )</strong> and the interchanged valency is written as a subscript outside the bracket. Example: Mg(OH)₂</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════ TAB: REACTIONS ════════════ -->
+<div class="tab-pane" id="tab-reactions">
+
+  <div class="section-title reveal">🔥 Chemical Reactions</div>
+  <div class="section-divider"></div>
+
+  <div class="info-card reveal">
+    <p>A <span class="kw">chemical reaction</span> is a process in which one or more substances undergo a chemical change to form <strong>new substances</strong>.</p>
+    <p>A <span class="kw">chemical equation</span> is a symbolic representation of a chemical reaction. It shows how certain substances react to form new compounds.</p>
+    <div class="highlight">🔵 REACTANTS <strong>→</strong> 🟠 PRODUCTS<br>
+    <span style="font-size:14px;font-weight:600;">Reactants go on the LEFT side · Products go on the RIGHT side</span></div>
+  </div>
+
+  <div class="info-card reveal">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:19px;color:var(--blue);margin-bottom:14px;">🌊 Example 1: Formation of Water</h3>
+    <p style="margin-bottom:12px;font-size:15.5px;color:var(--muted);">When hydrogen and oxygen react, they form water:</p>
+    <div class="equation-box">
+      <span class="reactant">2H₂</span>
+      <span style="color:var(--muted)">+</span>
+      <span class="reactant">O₂</span>
+      <span class="arrow">→</span>
+      <span class="product">2H₂O</span>
+    </div>
+    <p style="font-size:15.5px;color:var(--muted);">👉 Two molecules of hydrogen combine with one molecule of oxygen to form two molecules of water.</p>
+    <div class="atom-count-grid">
+      <div class="atom-side lhs">
+        <h4>⬅️ Left Side (Reactants)</h4>
+        <div class="atom-row"><span>Hydrogen (H)</span><span class="atom-badge balanced">4</span></div>
+        <div class="atom-row"><span>Oxygen (O)</span><span class="atom-badge balanced">2</span></div>
+      </div>
+      <div class="atom-side rhs">
+        <h4>➡️ Right Side (Products)</h4>
+        <div class="atom-row"><span>Hydrogen (H)</span><span class="atom-badge balanced">4</span></div>
+        <div class="atom-row"><span>Oxygen (O)</span><span class="atom-badge balanced">2</span></div>
+      </div>
+    </div>
+    <p style="color:var(--green2);font-weight:700;font-size:15px;">✅ This is a BALANCED equation — same number of atoms on both sides!</p>
+  </div>
+
+  <div class="section-title reveal" style="margin-top:28px;">⚖️ Balancing a Chemical Equation</div>
+  <div class="section-divider"></div>
+
+  <div class="rule-box reveal">
+    <span class="rule-icon">🚨</span>
+    <div class="rule-text">The GOLDEN RULE of balancing: <strong>You can ONLY add coefficients (big numbers in front)</strong>. You can NEVER change the subscripts (small numbers inside the formula). Changing subscripts changes the compound itself!</div>
+  </div>
+
+  <div class="info-card reveal">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:19px;color:var(--orange2);margin-bottom:14px;">🔩 Example 2: Iron + Oxygen → Iron Oxide</h3>
+    <p style="margin-bottom:12px;font-size:15.5px;color:var(--muted);">Let's balance this equation step by step. Click the button to reveal each step!</p>
+    <div class="equation-box">
+      <span class="reactant">Fe</span>
+      <span style="color:var(--muted)">+</span>
+      <span class="reactant">O₂</span>
+      <span class="arrow">→</span>
+      <span class="product">Fe₂O₃</span>
+    </div>
+
+    <div class="balance-steps">
+      <div class="b-step" id="bstep1">
+        <div class="b-step-num">1</div>
+        <div class="b-step-text">
+          <strong>Count atoms on each side first:</strong><br>
+          Left side: Fe = <strong>1</strong>, O = <strong>2</strong><br>
+          Right side: Fe = <strong>2</strong>, O = <strong>3</strong><br>
+          👉 Atoms are NOT equal — we need to balance!
+        </div>
+      </div>
+      <div class="b-step" id="bstep2">
+        <div class="b-step-num">2</div>
+        <div class="b-step-text">
+          <strong>Balance Iron (Fe) first:</strong><br>
+          Put coefficient <strong>4</strong> in front of Fe on LHS and <strong>2</strong> in front of Fe₂O₃ on RHS:<br>
+          <span style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--orange2);">4Fe + O₂ → 2Fe₂O₃</span><br>
+          ✅ Fe: Left = 4, Right = 4 — Iron is balanced!
+        </div>
+      </div>
+      <div class="b-step" id="bstep3">
+        <div class="b-step-num">3</div>
+        <div class="b-step-text">
+          <strong>Balance Oxygen (O) now:</strong><br>
+          RHS has 2×3 = <strong>6</strong> oxygen atoms. LHS needs 6 too.<br>
+          Put coefficient <strong>3</strong> in front of O₂ on LHS:<br>
+          <span style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--orange2);">4Fe + 3O₂ → 2Fe₂O₃</span><br>
+          ✅ O: Left = 6, Right = 6 — Oxygen is balanced!
+        </div>
+      </div>
+      <div class="b-step" id="bstep4">
+        <div class="b-step-num">4</div>
+        <div class="b-step-text">
+          <strong>Final balanced equation:</strong><br>
+          <span style="font-family:'Fredoka One',cursive;font-size:22px;color:var(--green2);">4Fe + 3O₂ → 2Fe₂O₃</span><br>
+          <div style="margin-top:8px;">
+          ✅ Fe: 4 = 4 &nbsp;&nbsp; ✅ O: 6 = 6 &nbsp;&nbsp; 🎉 Perfectly balanced!
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="reveal-btn" id="reveal-btn" onclick="revealNextStep()">
+      👉 Show Next Step
+    </button>
+  </div>
+
+  <div class="run-through reveal">
+    <h4>📌 Quick Recap</h4>
+    <ul>
+      <li>A <strong>chemical equation</strong> represents a chemical reaction symbolically</li>
+      <li><strong>Reactants</strong> are on the left side of the arrow (→)</li>
+      <li><strong>Products</strong> are on the right side of the arrow (→)</li>
+      <li>A <strong>balanced equation</strong> has the same number of atoms of each element on both sides</li>
+      <li>When balancing, you can ONLY change <strong>coefficients</strong>, never subscripts</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ TAB: QUIZ ══════════ -->
+<div class="tab-pane" id="tab-quiz">
+
+  <div class="section-title reveal">🎯 Quiz Time!</div>
+  <div class="section-divider"></div>
+
+  <div id="quiz-container">
+    <div class="quiz-header">
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:4px;">Question <span id="q-current">1</span> of <span id="q-total">10</span></div>
+        <div class="quiz-score-badge">Score: <span id="q-score">0</span></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);font-weight:600;">Each correct answer = +10 XP ⭐</div>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="q-progress" style="width:10%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="q-num">Question 1</div>
+      <div class="q-text" id="q-text">Loading...</div>
+      <div class="q-options" id="q-options"></div>
+      <div class="q-feedback" id="q-feedback"></div>
+    </div>
+    <div class="quiz-nav">
+      <div></div>
+      <button class="quiz-btn next-btn" id="next-btn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <div class="quiz-result" id="quiz-result" style="display:none;">
+    <div style="font-size:50px;margin-bottom:10px;" id="result-emoji">🎉</div>
+    <div class="big-score" id="result-score">0/10</div>
+    <div class="score-label">Correct Answers</div>
+    <div class="result-msg" id="result-msg">Great job!</div>
+    <button class="restart-btn" onclick="restartQuiz()">🔁 Try Again</button>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════ TAB: FUN FACTS ════════ -->
+<div class="tab-pane" id="tab-facts">
+
+  <div class="section-title reveal">🌟 Fun Facts & Discoveries!</div>
+  <div class="section-divider"></div>
+
+  <div class="discovery-banner reveal">
+    <h3>🔭 Did You Know?</h3>
+    <p>Chemistry is the science of transformation! Every time you cook food, breathe air, or drink water, chemical reactions are happening inside your body and around you. The same rules you're learning today were discovered by scientists just a few hundred years ago!</p>
+  </div>
+
+  <div class="facts-grid">
+
+    <div class="fact-card green reveal">
+      <span class="fact-emoji">💧</span>
+      <h4>Water — The Perfect Formula</h4>
+      <p>H₂O was not always known to be the formula for water! Until 1783, scientists thought water was a single element. It was Henry Cavendish and Antoine Lavoisier who first proved it contains hydrogen and oxygen.</p>
+    </div>
+
+    <div class="fact-card orange reveal">
+      <span class="fact-emoji">🔴</span>
+      <h4>Why Mars is Red!</h4>
+      <p>The red colour of the planet Mars comes from Iron Oxide — Fe₂O₃ — also known as rust! The Martian soil is covered with iron compounds that have oxidised over billions of years, giving the planet its famous rust-red colour.</p>
+    </div>
+
+    <div class="fact-card blue reveal">
+      <span class="fact-emoji">🧂</span>
+      <h4>Salt — NaCl</h4>
+      <p>Common salt (NaCl) is made of Sodium (a metal that explodes in water!) and Chlorine (a toxic green gas). But together, they form a completely safe compound essential for life. Chemistry is truly magical!</p>
+    </div>
+
+    <div class="fact-card purple reveal">
+      <span class="fact-emoji">🌬️</span>
+      <h4>CO₂ — Not All Bad!</h4>
+      <p>Carbon dioxide (CO₂) is a greenhouse gas that contributes to global warming. But plants LOVE it — they absorb CO₂ and use sunlight to turn it into glucose (sugar) through photosynthesis. Every breath you exhale feeds a plant!</p>
+    </div>
+
+    <div class="fact-card red reveal">
+      <span class="fact-emoji">💎</span>
+      <h4>Carbon — Many Forms!</h4>
+      <p>Carbon (C) can exist in different forms: as coal (black and brittle), graphite (used in pencils), and diamond (the hardest natural substance on Earth)! Same element, same valency of 4 — but completely different arrangements.</p>
+    </div>
+
+    <div class="fact-card green reveal">
+      <span class="fact-emoji">🌊</span>
+      <h4>The Most Common Compound</h4>
+      <p>Water (H₂O) is the most abundant compound on Earth's surface. About 71% of Earth is covered in water. The human body is about 60% water. Even a cucumber is 96% water by weight!</p>
+    </div>
+
+    <div class="fact-card orange reveal">
+      <span class="fact-emoji">🪨</span>
+      <h4>Limestone Chemistry</h4>
+      <p>Calcium carbonate (CaCO₃) is the main component of limestone, chalk, marble, and seashells! When heated strongly, it decomposes: CaCO₃ → CaO + CO₂. This is how quicklime is made for construction.</p>
+    </div>
+
+    <div class="fact-card blue reveal">
+      <span class="fact-emoji">🧪</span>
+      <h4>Balancing = Conservation!</h4>
+      <p>We balance chemical equations because of the <strong>Law of Conservation of Mass</strong>, discovered by Lavoisier in 1789. Matter cannot be created or destroyed — the total mass of reactants always equals the total mass of products!</p>
+    </div>
+
+  </div>
+
+  <div class="info-card reveal" style="background:linear-gradient(135deg,#fff9e6,#fffdf2);border-color:var(--yellow);">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--orange2);margin-bottom:14px;">🏆 Modern Discoveries</h3>
+    <p>Scientists today use chemical formulas to design new medicines, create stronger materials, and even develop rocket fuel! The formula for water (H₂O) can be split by electricity in a process called <strong>electrolysis</strong> to produce hydrogen fuel — one of the clean energy sources of the future. 🚀</p>
+    <p style="margin-top:12px;">The periodic table has grown from just a handful of known elements to <strong>118 elements</strong> today! The most recently confirmed element, Oganesson (Og, element 118), was discovered in 2016 and has a valency that scientists are still studying!</p>
+  </div>
+
+</div>
+
+</div> <!-- end .content -->
+
+<script>
+/* ── TABS ─────────────────────────────────────────────────── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'quiz' && !quizStarted) initQuiz();
+  triggerReveal();
+}
+
+/* ── SCROLL REVEAL ────────────────────────────────────────── */
+function triggerReveal() {
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 60);
+    });
+  }, 50);
+}
+window.addEventListener('load', triggerReveal);
+
+/* ── XP SYSTEM ────────────────────────────────────────────── */
+let xp = 0;
+const XP_MAX = 200;
+function addXP(amount) {
+  xp = Math.min(xp + amount, XP_MAX);
+  document.getElementById('xp-count').textContent = xp + ' XP';
+  document.getElementById('xp-bar').style.width = (xp / XP_MAX * 100) + '%';
+  showXPToast('+' + amount + ' XP ⭐');
+}
+function showXPToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'xp-toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => {
+    t.style.transition = 'opacity 0.4s';
+    t.style.opacity = '0';
+    setTimeout(() => t.remove(), 400);
+  }, 1200);
+}
+
+/* ── FORMULA BUILDER ──────────────────────────────────────── */
+const compoundData = {
+  water: {
+    name: 'Water',
+    e1: 'H', v1: 1,
+    e2: 'O', v2: 2,
+    result: 'H₂O',
+    note: 'Valency of H=1, O=2. Crossover: H gets subscript 2, O gets subscript 1 (omitted). Simplify: already simplest. Result: H₂O'
+  },
+  mgs: {
+    name: 'Magnesium Sulphate',
+    e1: 'Mg', v1: 2,
+    e2: 'SO₄', v2: 2,
+    result: 'MgSO₄',
+    note: 'Valency of Mg=2, SO₄=2. Crossover: Mg gets subscript 2, SO₄ gets subscript 2. Both divisible by 2 → simplify to 1. Result: MgSO₄'
+  },
+  cao: {
+    name: 'Calcium Oxide',
+    e1: 'Ca', v1: 2,
+    e2: 'O', v2: 2,
+    result: 'CaO',
+    note: 'Valency of Ca=2, O=2. Crossover gives Ca₂O₂. Since both subscripts share factor 2 → divide by 2 → CaO.'
+  },
+  naoh: {
+    name: 'Sodium Hydroxide',
+    e1: 'Na', v1: 1,
+    e2: 'OH', v2: 1,
+    result: 'NaOH',
+    note: 'Valency of Na=1, OH=1. Crossover: each gets subscript 1 (omitted). Since OH is a radical and appears once, no bracket needed. Result: NaOH'
+  },
+  feo: {
+    name: 'Iron (III) Oxide',
+    e1: 'Fe', v1: 3,
+    e2: 'O', v2: 2,
+    result: 'Fe₂O₃',
+    note: 'Valency of Fe=3, O=2. Crossover: Fe gets subscript 2, O gets subscript 3. No common factor. Result: Fe₂O₃'
+  },
+  alf: {
+    name: 'Aluminium Fluoride',
+    e1: 'Al', v1: 3,
+    e2: 'F', v2: 1,
+    result: 'AlF₃',
+    note: 'Valency of Al=3, F=1. Crossover: Al gets subscript 1 (omitted), F gets subscript 3. Result: AlF₃'
+  }
+};
+
+function buildFormula(key) {
+  document.querySelectorAll('.cpd-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const d = compoundData[key];
+  const display = document.getElementById('builder-display');
+  display.innerHTML = `
+    <div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--green2);margin-bottom:18px;">Building: ${d.name}</div>
+    ${makeCrossoverSVG(d)}
+    <div class="formula-result">Formula: ${d.result}</div>
+    <div class="builder-explain">${d.note}</div>
+  `;
+  addXP(5);
+}
+
+function makeCrossoverSVG(d) {
+  const v1 = d.v1, v2 = d.v2, e1 = d.e1, e2 = d.e2;
+  return `
+  <div class="crossover-svg-wrap">
+  <svg viewBox="0 0 420 160" width="100%" style="max-width:420px;font-family:'Nunito',sans-serif;">
+    <!-- element symbols -->
+    <text x="110" y="55" text-anchor="middle" font-size="30" font-weight="800" fill="var(--blue)">${e1}</text>
+    <text x="310" y="55" text-anchor="middle" font-size="30" font-weight="800" fill="var(--orange2)">${e2}</text>
+
+    <!-- valencies below -->
+    <rect x="78" y="65" width="64" height="28" rx="8" fill="#e0f0ff"/>
+    <text x="110" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">val = ${v1}</text>
+    <rect x="278" y="65" width="64" height="28" rx="8" fill="#fde8d8"/>
+    <text x="310" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="var(--orange2)">val = ${v2}</text>
+
+    <!-- crossover arrows -->
+    <path d="M130 100 Q210 135 280 100" fill="none" stroke="var(--orange2)" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr1)"/>
+    <path d="M290 100 Q210 135 140 100" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr2)"/>
+
+    <!-- subscript labels -->
+    <text x="280" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="var(--orange2)">subscript → ${v1}</text>
+    <text x="140" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">subscript → ${v2}</text>
+
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M2 1 L8 5 L2 9" fill="none" stroke="var(--orange2)" stroke-width="2" stroke-linecap="round"/>
+      </marker>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M2 1 L8 5 L2 9" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+      </marker>
+    </defs>
+  </svg>
+  </div>`;
+}
+
+/* ── BALANCE STEPPER ──────────────────────────────────────── */
+let revealStep = 0;
+function revealNextStep() {
+  revealStep++;
+  const el = document.getElementById('bstep' + revealStep);
+  if (el) {
+    el.classList.add('revealed');
+    addXP(5);
+  }
+  if (revealStep >= 4) {
+    document.getElementById('reveal-btn').textContent = '🎉 All steps revealed!';
+    document.getElementById('reveal-btn').disabled = true;
+    document.getElementById('reveal-btn').style.background = 'var(--green)';
+  }
+}
+
+/* ── QUIZ ─────────────────────────────────────────────────── */
+const questions = [
+  {
+    q: 'What is a chemical formula?',
+    opts: ['A long description of a compound', 'A short form used to represent a molecule of a compound', 'A diagram showing atoms', 'The name of a chemical reaction'],
+    ans: 1,
+    explain: '✅ A chemical formula is the short form used to represent a molecule, showing all elements and their atom counts.'
+  },
+  {
+    q: 'What is the valency of Oxygen (O)?',
+    opts: ['1', '2', '3', '4'],
+    ans: 1,
+    explain: '✅ Oxygen has a valency of 2 — it can combine with 2 other atoms.'
+  },
+  {
+    q: 'What is the correct chemical formula for Water?',
+    opts: ['HO', 'H₂O₂', 'H₂O', 'HO₂'],
+    ans: 2,
+    explain: '✅ Water is H₂O — 2 hydrogen atoms and 1 oxygen atom. Valency of H=1, O=2 → crossover gives H₂O₁ = H₂O.'
+  },
+  {
+    q: 'In a chemical reaction, what are the starting substances called?',
+    opts: ['Products', 'Reactants', 'Compounds', 'Radicals'],
+    ans: 1,
+    explain: '✅ Reactants are the substances that react (on the LEFT of the arrow). Products are formed on the RIGHT.'
+  },
+  {
+    q: 'When balancing a chemical equation, you are allowed to change...',
+    opts: ['Subscripts (small numbers in formula)', 'Coefficients (big numbers in front)', 'The elements in the formula', 'The arrow direction'],
+    ans: 1,
+    explain: '✅ You can ONLY change coefficients (big numbers in front). Never change subscripts — that changes the compound!'
+  },
+  {
+    q: 'What is the chemical formula for Magnesium Oxide?',
+    opts: ['Mg₂O₂', 'MgO', 'Mg₂O', 'MgO₂'],
+    ans: 1,
+    explain: '✅ Mg has valency 2, O has valency 2. Crossover gives Mg₂O₂. Simplify (÷2) → MgO.'
+  },
+  {
+    q: 'What is the valency of Sodium (Na)?',
+    opts: ['2', '3', '1', '4'],
+    ans: 2,
+    explain: '✅ Sodium has a valency of 1 — it forms compounds like NaCl and NaOH.'
+  },
+  {
+    q: 'In the equation: 4Fe + 3O₂ → 2Fe₂O₃, how many oxygen atoms are on the LEFT side?',
+    opts: ['2', '3', '6', '4'],
+    ans: 2,
+    explain: '✅ 3O₂ means 3 molecules of O₂. Each O₂ has 2 atoms, so total = 3 × 2 = 6 oxygen atoms on the left!'
+  },
+  {
+    q: 'Which of these is a correctly written chemical formula?',
+    opts: ['Ca₂O₂', 'Na(OH)', 'Zn(OH)₂', 'Mg₂(OH)'],
+    ans: 2,
+    explain: '✅ Zn(OH)₂ is correct. Zinc has valency 2, OH has valency 1. Crossover: Zn gets 1, OH gets 2 → Zn(OH)₂. Brackets because the radical appears twice.'
+  },
+  {
+    q: 'The formula CO₂ represents Carbon Dioxide. How many oxygen atoms are in ONE molecule of CO₂?',
+    opts: ['1', '3', '4', '2'],
+    ans: 3,
+    explain: '✅ CO₂ has the subscript 2 after O, meaning 2 oxygen atoms. There is no subscript after C, so there is 1 carbon atom.'
+  }
+];
+
+let quizStarted = false;
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function initQuiz() {
+  quizStarted = true;
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('q-total').textContent = questions.length;
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('q-num').textContent = 'Question ' + (currentQ + 1);
+  document.getElementById('q-current').textContent = currentQ + 1;
+  document.getElementById('q-score').textContent = score;
+  document.getElementById('q-progress').style.width = ((currentQ + 1) / questions.length * 100) + '%';
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('next-btn').disabled = true;
+  document.getElementById('q-feedback').className = 'q-feedback';
+  document.getElementById('q-feedback').textContent = '';
+
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.innerHTML = `<span class="q-opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => checkAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function checkAnswer(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const opts = document.querySelectorAll('.q-opt');
+  opts.forEach(b => b.classList.add('disabled'));
+  opts[q.ans].classList.add('correct');
+
+  const fb = document.getElementById('q-feedback');
+  if (chosen === q.ans) {
+    score++;
+    opts[chosen].classList.add('correct');
+    fb.textContent = q.explain;
+    fb.className = 'q-feedback show ok';
+    addXP(10);
+  } else {
+    opts[chosen].classList.add('wrong');
+    fb.textContent = '❌ Not quite! ' + q.explain;
+    fb.className = 'q-feedback show bad';
+  }
+  document.getElementById('q-score').textContent = score;
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('next-btn').textContent = currentQ === questions.length - 1 ? 'See Results 🎉' : 'Next →';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showResult();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-container').style.display = 'none';
+  const r = document.getElementById('quiz-result');
+  r.style.display = 'block';
+  document.getElementById('result-score').textContent = score + '/' + questions.length;
+  let emoji, msg;
+  if (score >= 9)      { emoji = '🏆'; msg = 'Outstanding! You\'re a Chemistry Champion! 🌟'; }
+  else if (score >= 7) { emoji = '🎉'; msg = 'Great job! You really understand chemical formulae!'; }
+  else if (score >= 5) { emoji = '😊'; msg = 'Good effort! Review the lesson and try again!'; }
+  else                 { emoji = '📖'; msg = 'Keep studying! Go back to the Learn tab and try again!'; }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-msg').textContent = msg;
+  if (score >= 9) addXP(30);
+  else if (score >= 7) addXP(15);
+}
+
+function restartQuiz() {
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  currentQ = 0; score = 0; answered = false;
+  loadQuestion();
+}
+
+/* ── Init ─────────────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', () => {
+  triggerReveal();
+});
+</script>
+</body>
+</html>
